@@ -46,6 +46,10 @@ export function Header() {
   const [evmOpen, setEvmOpen] = useState(false);
   const [nativeOpen, setNativeOpen] = useState(false);
   const [chainOpen, setChainOpen] = useState(false);
+  const [isMac, setIsMac] = useState(false);
+  useEffect(() => {
+    setIsMac(/Mac|iPhone|iPad|iPod/.test(navigator.platform));
+  }, []);
 
   // Scroll state for translucent → solid nav background
   useEffect(() => {
@@ -346,7 +350,8 @@ export function Header() {
             opening the mobile menu. Dropdown shows a typed-hint so the
             user knows what the raw input maps to (block / tx / address)
             and can jump without submitting. */}
-        <form onSubmit={handleSearch} className="flex-1 max-w-md hidden md:flex relative">
+
+        <form onSubmit={handleSearch} className="flex-1 max-w-md hidden md:flex items-center gap-2 relative">
           <div className="relative w-full">
             {searching ? (
               <Loader2 className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--gold)] animate-spin" />
@@ -360,14 +365,12 @@ export function Header() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               disabled={searching}
-              className="w-full h-9 pl-9 pr-12 text-[12px] bg-[color-mix(in_oklab,var(--foreground)_3%,transparent)] border border-[var(--brd)] rounded-full tracking-[.05em] placeholder:text-[var(--tx-d)] focus:outline-none focus:border-[var(--gold)] focus:bg-[color-mix(in_oklab,var(--gold)_4%,transparent)] transition-all disabled:opacity-60"
+              className="w-full h-9 pl-9 pr-1 text-[12px] bg-[color-mix(in_oklab,var(--foreground)_3%,transparent)] border border-[var(--brd)] rounded-full tracking-[.05em] placeholder:text-[var(--tx-d)] focus:outline-none focus:border-[var(--gold)] focus:bg-[color-mix(in_oklab,var(--gold)_4%,transparent)] transition-all disabled:opacity-60"
             />
-            <kbd className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono text-[var(--tx-d)] border border-[var(--brd)] rounded px-1.5 py-0.5 hidden xl:inline-block">
-              ⌘K
-            </kbd>
           </div>
           <SearchAutocomplete query={query} onPick={() => { setQuery(""); searchRef.current?.blur(); }} />
         </form>
+        {/* kbd hint removed — shortcut still works (⌘K / Ctrl+K handler above) */}
 
         {/* Right controls */}
         <div className="flex items-center gap-2 ml-auto md:ml-0">
