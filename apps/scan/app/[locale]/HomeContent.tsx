@@ -261,10 +261,10 @@ export function HomeContent({ initial }: { initial: HomeBundle }) {
           fixed header (top-16 = h-16 of header). */}
       <StickyStatsBar />
       {(isChainIdle || chainUnreachable) && (
-        <div className="border-b border-[var(--orange)]/30 bg-[color-mix(in_oklab,var(--orange)_8%,transparent)]">
-          <div className="max-w-7xl mx-auto px-4 lg:px-6 py-2 flex items-center gap-3 text-[11px]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--orange)] animate-pulse-live" />
-            <span className="font-mono uppercase tracking-[.15em] text-[var(--orange)]">
+        <div className="border-b-2 border-[var(--orange)] bg-[color-mix(in_oklab,var(--orange)_18%,transparent)]">
+          <div className="max-w-7xl mx-auto px-4 lg:px-6 py-3 flex items-center gap-3 text-[13px]">
+            <span className="w-2 h-2 rounded-full bg-[var(--orange)] animate-pulse-live shrink-0" />
+            <span className="font-mono uppercase tracking-[.15em] text-[var(--orange)] font-semibold">
               {chainUnreachable ? "RPC offline" : `${network === "testnet" ? "Testnet" : "Chain"} paused`}
             </span>
             <span className="font-mono text-[var(--tx-m)]">
